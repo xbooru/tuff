@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+    <meta name="theme-color" content="#1f1e1c">
+    <meta name="description" content="Lava — личные заметки на устройстве. Без аккаунта, рекламы и облака.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Lava — заметки, которые остаются у тебя</title>
+  </head>
+  <body>
+    <main class="landing">
+      <img class="logo" src="./icons/icon-192.png" alt="" width="96" height="96">
+      <p class="eyebrow">ЛИЧНЫЕ ЗАМЕТКИ</p>
+      <h1>Lava</h1>
+      <p class="lead">Заметки, которые остаются у тебя.</p>
+      <ul class="points">
+        <li>Без аккаунта и рекламы</li>
+        <li>Работает офлайн</li>
+        <li>Данные хранятся только на устройстве</li>
+      </ul>
+      <div class="actions">
+        <button class="btn btn--primary" id="install" type="button">Установить приложение</button>
+        <a class="btn btn--quiet" href="./app/">Открыть в браузере</a>
+      </div>
+      <p class="hint" id="hint" role="status" aria-live="polite">Chrome: меню ⋮ → «Установить приложение».</p>
+      <p class="foot">Пароли и PIN — только в зашифрованных секретах. Обычные заметки не зашифрованы.</p>
+    </main>
+    <script src="./landing.js" type="module"></script>
+  </body>
+</html>

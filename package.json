@@ -1,0 +1,11 @@
+{
+  "name": "tuff",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lava — минимальные локальные заметки с шифрованным сейфом.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python -m http.server 8780"
+  }
+}
