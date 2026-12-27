@@ -10,7 +10,6 @@
 import { argon2idAsync } from '@noble/hashes/argon2';
 
 export const SECRET_VAULT_VERSION = 1 as const;
-export const SECRET_NOTE_VERSION = 1 as const;
 
 export interface SecretKdf {
   algorithm: 'argon2id';
