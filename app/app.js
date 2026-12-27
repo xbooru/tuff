@@ -259,6 +259,56 @@ async function loadSecrets(key, generation) {
   return sortNotes(result);
 }
 
+function titleFromLava(path, raw) {
+  const name = path.split('/').pop().replace(/\.md$/i, '');
+  const front = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(raw);
+  if (!front) return { title: name, body: raw };
+  const declared = /^title:\s*(.+)$/m.exec(front[1]);
+  return {
+    title: declared ? declared[1].trim().replace(/^['"]|['"]$/g, '') : name,
+    body: raw.slice(front[0].length),
+  };
+}
+
+async function importLavaNotes() {
+  if (await get('meta', 'lava-import')) return;
+  let old;
+  try {
+    old = await new Promise((resolve, reject) => {
+      const open = indexedDB.open('lava');
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+  } catch {
+    return;
+  }
+  if (!old.objectStoreNames.contains('note-cache')) {
+    old.close();
+    return;
+  }
+  try {
+    const tx = old.transaction('note-cache', 'readonly');
+    const store = tx.objectStore('note-cache');
+    const [keys, values] = await Promise.all([request(store.getAllKeys()), request(store.getAll())]);
+    const cache = new Map(keys.map((key, index) => [String(key), values[index]]));
+    const deleted = new Set([...cache.keys()]
+      .filter((key) => key.startsWith('vault:deleted:') && cache.get(key))
+      .map((key) => key.slice('vault:deleted:'.length)));
+    let imported = 0;
+    for (const key of cache.keys()) {
+      if (!key.startsWith('vault:note:')) continue;
+      const path = key.slice('vault:note:'.length);
+      if (deleted.has(path) || typeof cache.get(key) !== 'string') continue;
+      const { title, body } = titleFromLava(path, cache.get(key));
+      await put('notes', { id: crypto.randomUUID(), title, body, updatedAt: Date.now() - imported, fromLava: path });
+      imported += 1;
+    }
+    await put('meta', { id: 'lava-import', imported, at: Date.now() });
+  } finally {
+    old.close();
+  }
+}
+
 async function openSecret() {
   const setup = state.vault === 'none';
   const passphrase = ui.pass.value;
@@ -306,6 +356,7 @@ async function openSecret() {
 
 async function boot() {
   try {
+    await importLavaNotes();
     state.notes = sortNotes(await all('notes'));
     state.meta = await get('meta', 'vault') || null;
     state.vault = state.meta ? 'locked' : 'none';
