@@ -149,6 +149,7 @@ export default function App() {
   const [accent, setAccent] = useState<AccentName>('slate');
   const [cssSnippets, setCssSnippets] = useState<CssSnippet[]>([]);
   const [editorFontSize, setEditorFontSize] = useState(18);
+  const [editorFontFamily, setEditorFontFamily] = useState<'system' | 'caveat' | 'unbounded'>('system');
   const [showProperties, setShowProperties] = useState(true);
   const [moveFolder, setMoveFolder] = useState('');
   const [propertyKey, setPropertyKey] = useState('');
@@ -457,6 +458,7 @@ export default function App() {
         else if (prefs.themeMode) setThemeMode(prefs.themeMode);
         if (prefs.accent) setAccent(prefs.accent);
         if (typeof prefs.editorFontSize === 'number') setEditorFontSize(prefs.editorFontSize);
+        if (prefs.editorFontFamily === 'caveat' || prefs.editorFontFamily === 'unbounded') setEditorFontFamily(prefs.editorFontFamily);
         if (typeof prefs.showProperties === 'boolean') setShowProperties(prefs.showProperties);
         if (typeof prefs.showUnresolved === 'boolean') setShowUnresolved(prefs.showUnresolved);
         if (Array.isArray(prefs.bookmarkedPaths)) setBookmarks(prefs.bookmarkedPaths);
@@ -608,6 +610,7 @@ export default function App() {
       themeMode,
       accent,
       editorFontSize,
+      editorFontFamily,
       showProperties,
       showUnresolved,
       lastNotePath: vaultState.activePath ?? undefined,
@@ -620,7 +623,7 @@ export default function App() {
       homeViewId,
     };
     void savePreferences(idb, prefsRef.current);
-  }, [started, themeMode, accent, editorFontSize, showProperties, showUnresolved, vaultState.activePath, bookmarks, pinned, folderSort, collapsedFolders, pluginStates, cssSnippets, homeViewId, idb]);
+  }, [started, themeMode, accent, editorFontSize, editorFontFamily, showProperties, showUnresolved, vaultState.activePath, bookmarks, pinned, folderSort, collapsedFolders, pluginStates, cssSnippets, homeViewId, idb]);
 
   /* --------------------------------------------------------------- navigation */
 
@@ -1879,7 +1882,12 @@ export default function App() {
   const noteWord = plural(vaultState.notes.length, 'заметка', 'заметки', 'заметок');
   const folders = [...new Set(vaultState.notes.map((note) => (note.path.includes('/') ? note.path.slice(0, note.path.lastIndexOf('/')) : '')).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'));
   const accentInfo = ACCENTS.find((item) => item.id === accent) ?? ACCENTS[0];
-  const appStyle = { '--editor-font-size': `${editorFontSize}px` } as CSSProperties;
+  const editorFontFamilyCss = editorFontFamily === 'caveat'
+    ? "'Caveat', cursive"
+    : editorFontFamily === 'unbounded'
+      ? "'Unbounded', sans-serif"
+      : 'var(--sans)';
+  const appStyle = { '--editor-font-size': `${editorFontSize}px`, '--editor-font-family': editorFontFamilyCss } as CSSProperties;
   const activePluginView: PluginView | null = pluginViewId
     ? pluginState.views.find((view) => view.id === pluginViewId) ?? null
     : null;
@@ -2877,7 +2885,7 @@ export default function App() {
       )}
 
       {/* Шторки */}
-      <AppSheets vm={{ accent, accentInfo, activeNote, activeTabId, addProperty, backlinkNotes, bookmarks, busy, closeSheet, closeTab, cssSnippets, deleteActive, drawerMode, editorFontSize, exportVault, focusTitleForRename, folders, graphCount, graphLinks, handleSnippetFiles, importVault, inactiveTabs, installCatalogPlugin, linkByTags, loadPluginCatalog, mergeInto, moveActive, moveFolder, noteWord, openNewTab, openNote, openPluginView, orderedNotes, pinned, pluginCatalog, pluginCatalogError, pluginCatalogLoading, pluginState, plugins, propertyKey, propertyValue, removeCssSnippet, searchOverlayOpen, setAccent, setDrawerMode, setDrawerQuery, setEditorFontSize, setLinkByTags, setMoveFolder, setPropertyKey, setPropertyValue, setSelectedTag, setSheet, setShowProperties, setShowUnresolved, setThemeMode, sheet, sheetTitleText, showProperties, showUnresolved, store, switchTab, themeLabel, themeMode, toggleBookmark, toggleCssSnippet, togglePin, togglePlugin, toggleView, uninstallPlugin, vaultState, view, homeViewId, setHomeViewId, secretVault, safeMode, enterSafeMode, exitSafeMode }} />
+      <AppSheets vm={{ accent, accentInfo, activeNote, activeTabId, addProperty, backlinkNotes, bookmarks, busy, closeSheet, closeTab, cssSnippets, deleteActive, drawerMode, editorFontSize, editorFontFamily, exportVault, focusTitleForRename, folders, graphCount, graphLinks, handleSnippetFiles, importVault, inactiveTabs, installCatalogPlugin, linkByTags, loadPluginCatalog, mergeInto, moveActive, moveFolder, noteWord, openNewTab, openNote, openPluginView, orderedNotes, pinned, pluginCatalog, pluginCatalogError, pluginCatalogLoading, pluginState, plugins, propertyKey, propertyValue, removeCssSnippet, searchOverlayOpen, setAccent, setDrawerMode, setDrawerQuery, setEditorFontFamily, setEditorFontSize, setLinkByTags, setMoveFolder, setPropertyKey, setPropertyValue, setSelectedTag, setSheet, setShowProperties, setShowUnresolved, setThemeMode, sheet, sheetTitleText, showProperties, showUnresolved, store, switchTab, themeLabel, themeMode, toggleBookmark, toggleCssSnippet, togglePin, togglePlugin, toggleView, uninstallPlugin, vaultState, view, homeViewId, setHomeViewId, secretVault, safeMode, enterSafeMode, exitSafeMode }} />
 
       <SelectionFormatBar active={!sheet && !searchOverlayOpen} onActiveChange={handleSelectionFormatBarActive} />
 

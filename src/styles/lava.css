@@ -1,3 +1,16 @@
+@font-face {
+  font-family: 'Caveat';
+  src: url('../assets/fonts/Caveat.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Unbounded';
+  src: url('../assets/fonts/Unbounded.ttf') format('truetype');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 /* lava.css — мобильный интерфейс Lava поверх движка open-obsidian (MIT).
    Палитра и шкала — из replica/design/tokens.css (замеры по скриншотам телефона). */
 
@@ -316,11 +329,11 @@ body { margin: 0; background: var(--page-bg); overflow: hidden; }
 
 .lava-editor-host .atomic-cm-editor { flex: 0 0 auto; height: auto !important; width: 100%; }
 .lava-editor-host .cm-editor { height: auto !important; background: transparent; color: var(--text); }
-.lava-editor-host .cm-scroller { overflow: visible !important; height: auto !important; font-family: var(--sans); padding: 10px 14px 0; }
+.lava-editor-host .cm-scroller { overflow: visible !important; height: auto !important; font-family: var(--editor-font-family, var(--sans)); padding: 10px 14px 0; }
 .lava-editor-host .atomic-cm-editor .cm-content {
   padding: 0 8px 120px;
   max-width: none;
-  font-family: var(--sans);
+  font-family: var(--editor-font-family, var(--sans));
   font-size: var(--editor-font-size, 18px);
   line-height: 1.62;
   caret-color: var(--accent);

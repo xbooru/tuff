@@ -160,7 +160,7 @@ function PluginCatalogSheet({ vm }: { vm: any }) {
 // vm is the slice of App state/handlers these sheets need.
 export function AppSheets({ vm }: { vm: any }) {
   const { Icon, plural, ACCENTS } = UI;
-  const { homeViewId, setHomeViewId, accent, accentInfo, activeNote, activeTabId, addProperty, backlinkNotes, bookmarks, busy, closeSheet, closeTab, cssSnippets, deleteActive, drawerMode, editorFontSize, exportVault, focusTitleForRename, folders, graphCount, graphLinks, handleSnippetFiles, importVault, inactiveTabs, linkByTags, mergeInto, moveActive, moveFolder, noteWord, openNewTab, openNote, orderedNotes, pinned, pluginState, propertyKey, propertyValue, removeCssSnippet, searchOverlayOpen, setAccent, setDrawerMode, setDrawerQuery, setEditorFontSize, setLinkByTags, setMoveFolder, setPropertyKey, setPropertyValue, setSelectedTag, setSheet, setShowProperties, setShowUnresolved, setThemeMode, sheet, sheetTitleText, showProperties, showUnresolved, store, switchTab, themeLabel, themeMode, toggleBookmark, toggleCssSnippet, togglePin, toggleView, vaultState, view, secretVault, safeMode, enterSafeMode, exitSafeMode } = vm;
+  const { homeViewId, setHomeViewId, accent, accentInfo, activeNote, activeTabId, addProperty, backlinkNotes, bookmarks, busy, closeSheet, closeTab, cssSnippets, deleteActive, drawerMode, editorFontSize, editorFontFamily, exportVault, focusTitleForRename, folders, graphCount, graphLinks, handleSnippetFiles, importVault, inactiveTabs, linkByTags, mergeInto, moveActive, moveFolder, noteWord, openNewTab, openNote, orderedNotes, pinned, pluginState, propertyKey, propertyValue, removeCssSnippet, searchOverlayOpen, setAccent, setDrawerMode, setDrawerQuery, setEditorFontFamily, setEditorFontSize, setLinkByTags, setMoveFolder, setPropertyKey, setPropertyValue, setSelectedTag, setSheet, setShowProperties, setShowUnresolved, setThemeMode, sheet, sheetTitleText, showProperties, showUnresolved, store, switchTab, themeLabel, themeMode, toggleBookmark, toggleCssSnippet, togglePin, toggleView, vaultState, view, secretVault, safeMode, enterSafeMode, exitSafeMode } = vm;
   return (
     <>
             {sheet && !searchOverlayOpen && (
@@ -537,6 +537,25 @@ export function AppSheets({ vm }: { vm: any }) {
       
                     {sheet === 'editor' && (
                       <div className="sheet-list">
+                        <p className="sheet-text">Шрифт заметок</p>
+                        <div className="segmented" role="group" aria-label="Шрифт заметок">
+                          {([
+                            ['system', 'Системный'],
+                            ['caveat', 'Caveat'],
+                            ['unbounded', 'Unbounded'],
+                          ] as const).map(([font, label]) => (
+                            <button
+                              key={font}
+                              type="button"
+                              className={`segment${editorFontFamily === font ? ' is-active' : ''}`}
+                              aria-pressed={editorFontFamily === font}
+                              onClick={() => setEditorFontFamily(font)}
+                            >
+                              {label}
+                            </button>
+                          ))}
+                        </div>
+                        <p className="sheet-text">Caveat — рукописный, Unbounded — широкий. Оба с кириллицей и работают офлайн.</p>
                         <p className="sheet-text">Размер текста в редакторе</p>
                         <div className="segmented" role="group" aria-label="Размер текста">
                           {[16, 18, 20].map((size: any) => (

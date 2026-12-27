@@ -82,6 +82,7 @@ button, input, textarea, select {
   flex: 1;
   overflow: auto;
   padding: 16px 22px;
+  font-family: var(--editor-font-family, var(--sans));
 }
 
 .preview a, .md-link { color: var(--accent); }

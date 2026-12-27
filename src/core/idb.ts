@@ -229,6 +229,7 @@ export interface Preferences {
   themeMode?: 'dark' | 'light' | 'system';
   accent?: 'slate' | 'violet' | 'green' | 'amber';
   editorFontSize?: number;
+  editorFontFamily?: 'system' | 'caveat' | 'unbounded';
   showProperties?: boolean;
   showUnresolved?: boolean;
   bookmarkedPaths?: string[];
